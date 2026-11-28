@@ -9,7 +9,7 @@
     <Product>Blazing.Extensions.DependencyInjection</Product>
     <Description>Brings and enhances Microsoft's DI container for any .NET application-WPF, WinForms, Blazor, Console apps, and more. Enterprise-grade features including keyed services, attribute-based auto-registration, lazy initialization, service scoping, open generics, service validation, and async initialization that extend beyond standard Microsoft DI capabilities.</Description>
     <PackageTags>dependency-injection;di;ioc;microsoft-extensions;wpf;winforms;console;blazor;net8;net9;net10;keyed-services;auto-registration;lazy-initialization;service-scoping;open-generics;service-validation;async-initialization;enterprise</PackageTags>
-    <PackageReleaseNotes>Version 3.1.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0). Microsoft.Extensions.* dependencies are now versioned per target framework so each framework receives its matching servicing release. Updated package dependencies.</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 3.2.0: The samples build without .NET 11 analyzer warnings, and packages are now published with NuGet Trusted Publishing. No library API changes. Version 3.1.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0). Microsoft.Extensions.* dependencies are now versioned per target framework so each framework receives its matching servicing release. Updated package dependencies.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <!-- Generate XML documentation files for package consumers -->
