@@ -35,7 +35,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.UseSwaggerDocumentation();
+#if !NET11_0_OR_GREATER
+    // Obsolete on .NET 11 (ASPDEPR011): Visual Studio and VS Code launch WebAssembly debugging directly.
     app.UseWebAssemblyDebugging();
+#endif
 }
 
 // Static files and routing

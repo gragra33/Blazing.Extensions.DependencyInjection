@@ -18,18 +18,24 @@ public partial class NavBar : ComponentBase, IDisposable
         if (firstRender)
         {
             dotNetRef = DotNetObjectReference.Create(this);
-            await JSRuntime.InvokeVoidAsync("registerNavBarEvents", dotNetRef);
-            await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+            await JSRuntime.TryInvokeVoidAsync("registerNavBarEvents", dotNetRef);
+            await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
         }
     }
 
+    // @onclick handlers: Blazor re-renders after an event handler runs, so these only change state.
     private void ToggleMenu()
     {
         isMenuOpen = !isMenuOpen;
-        StateHasChanged();
     }
 
     private void CloseMenu()
+    {
+        isMenuOpen = false;
+    }
+
+    // Calls from JavaScript are outside Blazor's event handling, so they must request the render themselves.
+    private void CloseMenuFromJavaScript()
     {
         if (isMenuOpen)
         {
@@ -41,21 +47,21 @@ public partial class NavBar : ComponentBase, IDisposable
     [JSInvokable]
     public void OnOutsideClick()
     {
-        CloseMenu();
+        CloseMenuFromJavaScript();
     }
 
     [JSInvokable]
     public void OnEscapeKey()
     {
-        CloseMenu();
+        CloseMenuFromJavaScript();
     }
 
     [JSInvokable]
     public void OnWindowResize(int width)
     {
-        if (width > 991 && isMenuOpen)
+        if (width > 991)
         {
-            CloseMenu();
+            CloseMenuFromJavaScript();
         }
     }
 
