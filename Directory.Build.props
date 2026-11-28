@@ -19,11 +19,11 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
 
 	  <!-- Default versioning (can be overridden in individual projects) -->
-	  <ApplicationDisplayVersion>3.0.1</ApplicationDisplayVersion>
-	  <ApplicationVersion>3.0</ApplicationVersion>
-	  <AssemblyVersion>3.0.1.0</AssemblyVersion>
-	  <FileVersion>3.0.1.0</FileVersion>
-	  <Version>3.0.1</Version>
+	  <ApplicationDisplayVersion>3.1.0</ApplicationDisplayVersion>
+	  <ApplicationVersion>3.1</ApplicationVersion>
+	  <AssemblyVersion>3.1.0.0</AssemblyVersion>
+	  <FileVersion>3.1.0.0</FileVersion>
+	  <Version>3.1.0</Version>
 
 	  <!-- Repository information -->
 	  <RepositoryUrl>https://github.com/gragra33/Blazing.Extensions.DependencyInjection</RepositoryUrl>
@@ -42,6 +42,6 @@
   </PropertyGroup>
   
   <!-- Note: Individual projects specify their own TargetFramework or TargetFrameworks -->
-  <!-- The library supports net8.0, net9.0, and net10.0 -->
+  <!-- The library supports net8.0, net9.0, net10.0, and net11.0 -->
   <!-- Sample apps and tests can choose to target specific frameworks -->
 </Project>

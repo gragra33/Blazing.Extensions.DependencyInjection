@@ -51,6 +51,7 @@ jobs:
                       8.0.x
                       9.0.x
                       10.0.x
+                      11.0.x
 
             - name: Restore
               if: steps.tag_check.outputs.exists == 'false'
@@ -71,6 +72,9 @@ jobs:
             - name: Test (net10.0)
               if: steps.tag_check.outputs.exists == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net10.0
+            - name: Test (net11.0)
+              if: steps.tag_check.outputs.exists == 'false'
+              run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net11.0
 
             - name: Pack NuGet packages
               if: steps.tag_check.outputs.exists == 'false'
