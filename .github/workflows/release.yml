@@ -19,7 +19,7 @@ jobs:
         env:
             NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
               with:
                   fetch-depth: 0
 
@@ -45,12 +45,13 @@ jobs:
 
             - name: Setup .NET
               if: steps.tag_check.outputs.exists == 'false'
-              uses: actions/setup-dotnet@v4
+              uses: actions/setup-dotnet@v5
               with:
                   dotnet-version: |
                       8.0.x
                       9.0.x
                       10.0.x
+                      11.0.x
 
             - name: Restore
               if: steps.tag_check.outputs.exists == 'false'
@@ -71,13 +72,14 @@ jobs:
             - name: Test (net10.0)
               if: steps.tag_check.outputs.exists == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net10.0
+            - name: Test (net11.0)
+              if: steps.tag_check.outputs.exists == 'false'
+              run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net11.0
 
             - name: Pack NuGet packages
               if: steps.tag_check.outputs.exists == 'false'
               run: |
                   dotnet pack src/Blazing.Extensions.DependencyInjection/Blazing.Extensions.DependencyInjection.csproj \
-                    --no-build --configuration Release --output ./artifacts
-                  dotnet pack src/Blazing.Extensions.DependencyInjection.SourceGenerators/Blazing.Extensions.DependencyInjection.SourceGenerators.csproj \
                     --no-build --configuration Release --output ./artifacts
 
             - name: Create GitHub Release
@@ -105,24 +107,6 @@ jobs:
               run: |
                   dotnet nuget push \
                     "./artifacts/Blazing.Extensions.DependencyInjection.${{ steps.version.outputs.version }}.snupkg" \
-                    --api-key "$NUGET_API_KEY" \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
-
-            - name: Push Blazing.Extensions.DependencyInjection.SourceGenerators to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Extensions.DependencyInjection.SourceGenerators.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key "$NUGET_API_KEY" \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
-
-            - name: Push Blazing.Extensions.DependencyInjection.SourceGenerators symbols to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Extensions.DependencyInjection.SourceGenerators.${{ steps.version.outputs.version }}.snupkg" \
                     --api-key "$NUGET_API_KEY" \
                     --source https://api.nuget.org/v3/index.json \
                     --skip-duplicate

@@ -36,18 +36,19 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                framework: ["net8.0", "net9.0", "net10.0"]
+                framework: ["net8.0", "net9.0", "net10.0", "net11.0"]
 
         steps:
-            - uses: actions/checkout@v4
+            - uses: actions/checkout@v5
 
             - name: Setup .NET
-              uses: actions/setup-dotnet@v4
+              uses: actions/setup-dotnet@v5
               with:
                   dotnet-version: |
                       8.0.x
                       9.0.x
                       10.0.x
+                      11.0.x
 
             - name: Restore
               run: dotnet restore Blazing.Extensions.DependencyInjection.CI.slnx
@@ -64,7 +65,7 @@ jobs:
                     --logger "trx;LogFileName=test-results-${{ matrix.framework }}.trx"
 
             - name: Upload test results
-              uses: actions/upload-artifact@v4
+              uses: actions/upload-artifact@v5
               if: always()
               continue-on-error: true
               with:
