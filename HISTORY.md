@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented in this file.
 
+### V3.1.0 - 28 November 2026
+
+**Enhancements:**
+
+- **.NET 11.0 support** - the library, Blazor/WinForms/WPF toggle-switch libraries, samples and tests now also target `net11.0` / `net11.0-windows`.
+- **Per-framework dependencies** - `Microsoft.Extensions.*` and ASP.NET Core packages are now versioned per target framework (9.0.23 for net8.0/net9.0, 10.0.15 for net10.0, 11.0.0 for net11.0), so each framework gets the matching servicing release.
+- **Dependency updates** - updated Swashbuckle.AspNetCore, CommunityToolkit.Mvvm, Microsoft.SourceLink.GitHub, Microsoft.CodeAnalysis.Analyzers and the test tooling (xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, Shouldly, coverlet). The source generator still compiles against Roslyn 4.9.2, so it keeps loading on the .NET 8 SDK.
+- **CI** - the build matrix and release workflow now test net11.0.
+
 ### V3.0.1 - 19 April 2026
 
 **Bug Fixes:**

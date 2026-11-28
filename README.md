@@ -1344,7 +1344,7 @@ dotnet run --project src/samples/ConsoleExample
 
 ## Requirements
 
-- **.NET 8.0 or later** (.NET 8, 9, 10 supported)
+- **.NET 8.0 or later** (.NET 8, 9, 10, 11 supported)
 - **Microsoft.Extensions.DependencyInjection 9.0.0 or later**
 
 ## Project Structure
@@ -1412,7 +1412,7 @@ We welcome contributions! Please see our [Contributing Guide](CONTRIBUTING.md) f
 ### Development Setup
 
 1. Clone the repository
-2. Install .NET 8.0, 9.0, & 10.0 SDK
+2. Install .NET 8.0, 9.0, 10.0, & 11.0 SDK
 3. Run `dotnet restore`
 4. Run `dotnet build`
 5. Run `dotnet test` to ensure all tests pass
@@ -1436,6 +1436,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Modern .NET patterns and practices from the .NET community
 
 ## History
+
+### V3.1.0 - 28 November 2026
+
+**Enhancements:**
+
+- **.NET 11.0 support** - the library, Blazor/WinForms/WPF toggle-switch libraries, samples and tests now also target `net11.0` / `net11.0-windows`.
+- **Per-framework dependencies** - `Microsoft.Extensions.*` and ASP.NET Core packages are now versioned per target framework (9.0.23 for net8.0/net9.0, 10.0.15 for net10.0, 11.0.0 for net11.0), so each framework gets the matching servicing release.
+- **Dependency updates** - updated Swashbuckle.AspNetCore, CommunityToolkit.Mvvm, Microsoft.SourceLink.GitHub, Microsoft.CodeAnalysis.Analyzers and the test tooling (xunit, xunit.runner.visualstudio, Microsoft.NET.Test.Sdk, Shouldly, coverlet). The source generator still compiles against Roslyn 4.9.2, so it keeps loading on the .NET 8 SDK.
+- **CI** - the build matrix and release workflow now test net11.0.
 
 ### V3.0.1 - 19 April 2026
 

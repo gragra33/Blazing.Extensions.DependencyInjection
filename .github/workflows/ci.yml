@@ -36,7 +36,7 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                framework: ["net8.0", "net9.0", "net10.0"]
+                framework: ["net8.0", "net9.0", "net10.0", "net11.0"]
 
         steps:
             - uses: actions/checkout@v5
@@ -48,6 +48,7 @@ jobs:
                       8.0.x
                       9.0.x
                       10.0.x
+                      11.0.x
 
             - name: Restore
               run: dotnet restore Blazing.Extensions.DependencyInjection.CI.slnx

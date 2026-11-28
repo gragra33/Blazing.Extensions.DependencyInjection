@@ -1,15 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <!-- Multi-target .NET 8.0, .NET 9.0, and .NET 10.0 for maximum compatibility -->
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <!-- Multi-target .NET 8.0, .NET 9.0, .NET 10.0, and .NET 11.0 for maximum compatibility -->
+    <TargetFrameworks>net8.0;net9.0;net10.0;net11.0</TargetFrameworks>
 
     <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>Blazing.Extensions.DependencyInjection</PackageId>
     <Product>Blazing.Extensions.DependencyInjection</Product>
     <Description>Brings and enhances Microsoft's DI container for any .NET application-WPF, WinForms, Blazor, Console apps, and more. Enterprise-grade features including keyed services, attribute-based auto-registration, lazy initialization, service scoping, open generics, service validation, and async initialization that extend beyond standard Microsoft DI capabilities.</Description>
     <PackageTags>dependency-injection;di;ioc;microsoft-extensions;wpf;winforms;console;blazor;net8;net9;net10;keyed-services;auto-registration;lazy-initialization;service-scoping;open-generics;service-validation;async-initialization;enterprise</PackageTags>
-    <PackageReleaseNotes>Version 3.0.1: Patch release — fixes missing source generator in NuGet package. The Roslyn source generator DLL is now correctly embedded under analyzers/dotnet/cs/ so consumers receive auto-registration code generation when installing from NuGet. Also fixes snupkg symbol package validation by embedding the generator PDB into the DLL (DebugType=embedded) to prevent NuGet.org rejection.</PackageReleaseNotes>
+    <PackageReleaseNotes>Version 3.1.0: Adds .NET 11.0 support (net8.0, net9.0, net10.0 and net11.0). Microsoft.Extensions.* dependencies are now versioned per target framework so each framework receives its matching servicing release. Updated package dependencies.</PackageReleaseNotes>
     <PackageReadmeFile>README.md</PackageReadmeFile>
 
     <!-- Generate XML documentation files for package consumers -->
