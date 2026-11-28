@@ -173,6 +173,6 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         // Always reinitialize icons to handle dynamic content
-        await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+        await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
     }
 }

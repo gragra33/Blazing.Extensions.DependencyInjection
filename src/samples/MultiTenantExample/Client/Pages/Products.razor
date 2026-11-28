@@ -108,7 +108,7 @@
     {
         if (firstRender)
         {
-            await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+            await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
         }
     }
 
@@ -157,7 +157,7 @@
         finally
         {
             isLoading = false;
-            await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+            await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
         }
     }
 

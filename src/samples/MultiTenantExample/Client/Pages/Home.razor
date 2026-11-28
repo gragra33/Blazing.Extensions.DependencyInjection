@@ -124,7 +124,7 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         // Reinitialize icons after every render to ensure new icons are displayed
-        await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+        await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
     }
 
     private async Task LoadTenantsAsync()
@@ -158,6 +158,6 @@
     private async Task SelectTenant(Tenant tenant)
     {
         TenantState.SetCurrentTenant(tenant);
-        await JSRuntime.InvokeVoidAsync("reinitializeIcons");
+        await JSRuntime.TryInvokeVoidAsync("reinitializeIcons");
     }
 }
