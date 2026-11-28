@@ -7,6 +7,7 @@ on:
 
 permissions:
     contents: write
+    id-token: write # OIDC token for NuGet trusted publishing
 
 concurrency:
     group: release-${{ github.ref }}
@@ -16,8 +17,6 @@ jobs:
     release:
         name: Build, Test & Publish to NuGet
         runs-on: ubuntu-latest
-        env:
-            NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
         steps:
             - uses: actions/checkout@v5
               with:
@@ -38,13 +37,26 @@ jobs:
               run: |
                   if git ls-remote --tags origin "refs/tags/v${{ steps.version.outputs.version }}" | grep -q .; then
                     echo "exists=true" >> $GITHUB_OUTPUT
-                    echo "Tag v${{ steps.version.outputs.version }} already exists — skipping."
+                    echo "Tag v${{ steps.version.outputs.version }} already exists; the GitHub Release step will be skipped."
                   else
                     echo "exists=false" >> $GITHUB_OUTPUT
                   fi
 
+            # Publishing is decided by what is on NuGet, not by the tag, so a run whose push
+            # failed after the tag was created can be re-run and still publish.
+            - name: Check if this version is already on NuGet
+              id: nuget_check
+              run: |
+                  VERSION="${{ steps.version.outputs.version }}"
+                  if curl -sf "https://api.nuget.org/v3-flatcontainer/blazing.extensions.dependencyinjection/index.json" | grep -q "\"${VERSION,,}\""; then
+                    echo "published=true" >> $GITHUB_OUTPUT
+                    echo "Version $VERSION is already on NuGet; nothing to publish."
+                  else
+                    echo "published=false" >> $GITHUB_OUTPUT
+                  fi
+
             - name: Setup .NET
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               uses: actions/setup-dotnet@v5
               with:
                   dotnet-version: |
@@ -54,36 +66,62 @@ jobs:
                       11.0.x
 
             - name: Restore
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet restore Blazing.Extensions.DependencyInjection.CI.slnx
 
             - name: Build
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet build Blazing.Extensions.DependencyInjection.CI.slnx --no-restore --configuration Release -p:GeneratePackageOnBuild=false
 
             - name: Test (net8.0)
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net8.0
 
             - name: Test (net9.0)
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net9.0
 
             - name: Test (net10.0)
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net10.0
             - name: Test (net11.0)
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: dotnet test tests/Blazing.Extensions.DependencyInjection.Tests/Blazing.Extensions.DependencyInjection.Tests.csproj --no-build --configuration Release --framework net11.0
 
             - name: Pack NuGet packages
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false'
               run: |
                   dotnet pack src/Blazing.Extensions.DependencyInjection/Blazing.Extensions.DependencyInjection.csproj \
                     --no-build --configuration Release --output ./artifacts
 
+            - name: NuGet login (OIDC trusted publishing)
+              if: steps.nuget_check.outputs.published == 'false'
+              uses: NuGet/login@v1
+              id: login
+              with:
+                  user: ${{ secrets.NUGET_USER }}
+
+            # Push to NuGet.org before creating the GitHub Release, so a failed push leaves no tag behind.
+            - name: Push Blazing.Extensions.DependencyInjection to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Blazing.Extensions.DependencyInjection.${{ steps.version.outputs.version }}.nupkg" \
+                    --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+                    --source https://api.nuget.org/v3/index.json \
+                    --skip-duplicate
+
+            - name: Push Blazing.Extensions.DependencyInjection symbols to NuGet.org
+              if: steps.nuget_check.outputs.published == 'false'
+              run: |
+                  dotnet nuget push \
+                    "./artifacts/Blazing.Extensions.DependencyInjection.${{ steps.version.outputs.version }}.snupkg" \
+                    --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
+                    --source https://api.nuget.org/v3/index.json \
+                    --skip-duplicate
+
             - name: Create GitHub Release
-              if: steps.tag_check.outputs.exists == 'false'
+              if: steps.nuget_check.outputs.published == 'false' && steps.tag_check.outputs.exists == 'false'
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
@@ -92,21 +130,3 @@ jobs:
                     --generate-notes \
                     ./artifacts/*.nupkg \
                     ./artifacts/*.snupkg
-
-            - name: Push Blazing.Extensions.DependencyInjection to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Extensions.DependencyInjection.${{ steps.version.outputs.version }}.nupkg" \
-                    --api-key "$NUGET_API_KEY" \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
-
-            - name: Push Blazing.Extensions.DependencyInjection symbols to NuGet.org
-              if: steps.tag_check.outputs.exists == 'false'
-              run: |
-                  dotnet nuget push \
-                    "./artifacts/Blazing.Extensions.DependencyInjection.${{ steps.version.outputs.version }}.snupkg" \
-                    --api-key "$NUGET_API_KEY" \
-                    --source https://api.nuget.org/v3/index.json \
-                    --skip-duplicate
