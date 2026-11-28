@@ -9,41 +9,6 @@ namespace WinFormsExample
         /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Main TabControl for the application.
-        /// </summary>
-        private System.Windows.Forms.TabControl mainTabControl;
-        
-        /// <summary>
-        /// Main panel that contains all UI elements.
-        /// </summary>
-        private System.Windows.Forms.Panel mainPanel;
-        
-        /// <summary>
-        /// Title label for the application.
-        /// </summary>
-        private System.Windows.Forms.Label titleLabel;
-        
-        /// <summary>
-        /// Subtitle label with framework info.
-        /// </summary>
-        private System.Windows.Forms.Label subtitleLabel;
-        
-        /// <summary>
-        /// Info panel with TabViewHandler pattern description.
-        /// </summary>
-        private System.Windows.Forms.Panel infoPanel;
-        
-        /// <summary>
-        /// Pattern description label.
-        /// </summary>
-        private System.Windows.Forms.Label patternLabel;
-        
-        /// <summary>
-        /// Description label.
-        /// </summary>
-        private System.Windows.Forms.Label descriptionLabel;
-
         #region Windows Form Designer generated code
 
         /// <summary>
@@ -161,5 +126,40 @@ namespace WinFormsExample
         }
 
         #endregion
+
+        /// <summary>
+        /// Main TabControl for the application.
+        /// </summary>
+        private System.Windows.Forms.TabControl mainTabControl;
+
+        /// <summary>
+        /// Main panel that contains all UI elements.
+        /// </summary>
+        private System.Windows.Forms.Panel mainPanel;
+
+        /// <summary>
+        /// Title label for the application.
+        /// </summary>
+        private System.Windows.Forms.Label titleLabel;
+
+        /// <summary>
+        /// Subtitle label with framework info.
+        /// </summary>
+        private System.Windows.Forms.Label subtitleLabel;
+
+        /// <summary>
+        /// Info panel with TabViewHandler pattern description.
+        /// </summary>
+        private System.Windows.Forms.Panel infoPanel;
+
+        /// <summary>
+        /// Pattern description label.
+        /// </summary>
+        private System.Windows.Forms.Label patternLabel;
+
+        /// <summary>
+        /// Description label.
+        /// </summary>
+        private System.Windows.Forms.Label descriptionLabel;
     }
 }

@@ -15,12 +15,12 @@ public partial class ThemeToggle : ComponentBase
         if (firstRender)
         {
             // Initialize theme on component load
-            await JSRuntime.InvokeVoidAsync("initializeTheme");
+            await JSRuntime.TryInvokeVoidAsync("initializeTheme");
         }
     }
 
     private async Task ToggleTheme()
     {
-        await JSRuntime.InvokeVoidAsync("toggleTheme");
+        await JSRuntime.TryInvokeVoidAsync("toggleTheme");
     }
 }
