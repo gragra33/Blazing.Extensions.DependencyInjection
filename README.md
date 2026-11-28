@@ -1437,6 +1437,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## History
 
+### V3.2.0 - 29 November 2026
+
+**Enhancements:**
+
+- **.NET 11 analyzer warnings** - the samples now build without warnings on net11.0: JavaScript interop calls are guarded against `JSException` (BL0016), redundant `StateHasChanged` calls are removed (BL0012), `UseWebAssemblyDebugging` is only called before .NET 11 (ASPDEPR011), and the WinForms designer fields sit after the designer region (WFO3002).
+- **Release workflow** - packages are now published to NuGet.org with Trusted Publishing (OIDC) instead of a long-lived API key, and a re-run skips versions that are already published.
+- No library API changes.
+
 ### V3.1.0 - 28 November 2026
 
 **Enhancements:**
